@@ -284,7 +284,7 @@ def _reset(project: Path) -> int:
     if not isinstance(current, dict) or current.get("project") != str(project):
         raise ValueError("Workbench record does not match this directory")
     if not tui.available():
-        raise ValueError("Reset requires an interactive POSIX terminal")
+        raise ValueError("Reset requires an interactive terminal that supports the wizard")
     ui.set_language(current.get("ui_language", "zh"))
     print(tr("项目目录"), project)
     client = None

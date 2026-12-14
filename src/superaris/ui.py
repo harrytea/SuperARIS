@@ -3,6 +3,7 @@
 language = "zh"
 
 _EN = {
+    "输入编号，b 返回，q 取消": "Enter a number, b to go back, q to cancel",
     "仅删除工作台绑定，不备份。保留原会话和对话历史。": "Remove only the binding without a backup. Keep sessions and chat history.",
     "如何重置？": "How to reset?",
     "解除绑定并关闭原 Herdr 会话": "Unbind and stop the original Herdr session",

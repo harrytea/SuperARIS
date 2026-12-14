@@ -25,7 +25,7 @@ pipx install "git+https://github.com/wanshuiyin/SuperARIS.git"
 superaris
 ```
 
-用 ↑/↓ 选择，Enter 确认，Ctrl+C 取消。模型菜单可输入名称或 ID 筛选。已有 Herdr 工作台默认直接打开原会话。向导需要至少 32 列、6 行的 POSIX 终端。原生 Windows 或不支持向导的终端请用 `superaris start .`，详见下方命令。
+macOS 和 Linux 用 ↑/↓ 选择，模型菜单可输入名称或 ID 筛选。原生 Windows 输入选项编号。按 Enter 确认，Ctrl+C 取消。已有 Herdr 项目可选「打开原 Herdr 会话」，无需重新派工。终端不支持向导时，请用下方的 `superaris start .` 命令。
 
 在项目目录运行 `superaris reset`。确认后会停止原 Herdr 会话及其中的进程，再删除 `.aris/workbench/launch.json`，不备份。已保存的对话历史保留。Orca 和 Rex 仅解除绑定。
 

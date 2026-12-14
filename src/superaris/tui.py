@@ -9,12 +9,16 @@ import sys
 import unicodedata
 from contextlib import contextmanager
 
+from .platform import WINDOWS
 from .ui import tr
 
 
 def available():
-    if (os.name != "posix" or os.getenv("TERM", "") in ("", "dumb")
-            or not sys.stdin.isatty() or not sys.stdout.isatty()):
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
+        return False
+    if WINDOWS:
+        return True  # Use the line-based menu without POSIX terminal controls.
+    if os.name != "posix" or os.getenv("TERM", "") in ("", "dumb"):
         return False
     try:
         size = os.get_terminal_size(sys.stdout.fileno())
@@ -25,7 +29,7 @@ def available():
 
 
 def style(code, text):
-    if os.getenv("NO_COLOR"):
+    if WINDOWS or os.getenv("NO_COLOR"):
         return text
     return f"\033[{code}m{text}\033[0m"
 
@@ -109,6 +113,23 @@ def _keys(fd):
 
 def pick(title, options, default=1, *, search_terms=None, root=False):
     """Return the original one-based option index, or None for Back."""
+    if WINDOWS:
+        print(title)
+        for number, label in enumerate(options, 1):
+            print(f"  {number}. {label}")
+        choices = {str(i): i for i in range(1, len(options) + 1)}
+        hint = tr("输入编号，b 返回，q 取消")
+        while True:
+            value = input(f"{hint} [{default}] > ").strip().lower()
+            if value in ("q", "quit", "退出", "取消"):
+                raise KeyboardInterrupt
+            if value in ("b", "返回"):
+                return None
+            if not value:
+                return default
+            if value in choices:
+                return choices[value]
+
     fd = sys.stdin.fileno()
     cursor = default - 1
     query = ""
