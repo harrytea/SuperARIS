@@ -7,6 +7,8 @@ import sys
 
 import pytest
 
+from tests.support import script_wizard
+
 from superaris import client, cli, state, wizard
 from tests.test_aris_workbench import FAKE_HERDR, start
 
@@ -89,10 +91,9 @@ def test_executable_suffix_and_node_wrapper_keep_owner_identity(tmp_path):
 
 
 def test_wizard_cancel_does_not_install_or_write(tmp_path, monkeypatch):
-    import builtins
     answers = iter(["2", "q"])
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(builtins, "input", lambda _: next(answers))
+    script_wizard(monkeypatch, lambda _: next(answers))
     monkeypatch.setattr(wizard, "capabilities", lambda: dict.fromkeys(("herdr", "codex", "claude", "agy", "brew")))
     with pytest.raises(wizard.Cancelled):
         wizard.run()

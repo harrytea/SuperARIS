@@ -19,22 +19,23 @@ Open a new terminal so PATH changes take effect, then run:
 
 ```powershell
 pipx install "git+https://github.com/wanshuiyin/SuperARIS.git"
-superaris
+superaris --help
 ```
 
 A downloaded local wheel does not need Git:
 
 ```powershell
 pipx install "C:\Downloads\superaris-0.1.0-py3-none-any.whl"
-superaris
+superaris --help
 ```
 
 The wheel installs the product; first use of ARIS resources still needs network
 access unless a complete local ARIS checkout is selected. For an offline pipx
 installation, its build/runtime dependencies must also be locally available.
 
-Choose language, project, team and models, review the summary, then confirm.
-Language/project selection, `--help`, `--plan` and cancellation do not install
+The arrow-key wizard requires a POSIX terminal. In PowerShell use
+`superaris start . --plan` to preview and `superaris start .` to launch from
+the project directory. The `--help` and `--plan` options do not install
 Herdr or fetch ARIS. On confirmed startup, missing Herdr can be installed using
 the [official PowerShell installer](https://herdr.dev/tui/docs/install/).
 You may instead install it yourself:
@@ -68,7 +69,7 @@ Use quoted Windows paths, including paths with spaces or Chinese characters:
 ```powershell
 superaris start "C:\Research\我的项目" --preset codex --plan
 $env:SUPERARIS_ARIS_REPO = "C:\Research Tools\aris"
-superaris
+superaris start "C:\Research\我的项目" --preset codex
 ```
 
 The environment variable is optional; by default SuperARIS obtains its pinned
@@ -114,11 +115,11 @@ main process is still alive and can be verified again, explicitly resume receivi
 superaris receiver "D:\research-project" --action start
 ```
 
-If Claude Code was the lead and has exited, open the existing project in the
-wizard and select **Reconnect a resumed Claude lead conversation**. It shows
-the saved Claude session ID and original pane. In that pane, from the project
-directory, run the displayed `claude --resume` command. Once the conversation
-appears, confirm in the wizard, or run this from a separate PowerShell:
+If the Claude Code lead exited, use the saved `roles.main.pane_id` and
+`roles.main.native_session_id` in the project's `.aris/workbench/launch.json`.
+Run `claude --resume <native_session_id>` in the original Herdr pane from
+the project directory. Once the conversation appears, run the following
+command in a separate PowerShell window.
 
 ```powershell
 superaris rebind-main "D:\research-project"
@@ -130,9 +131,10 @@ explicitly disabled stays disabled. Teammates, tasks and delivery receipts are
 preserved. If the original binding has no native session ID, the conversation can
 still be resumed manually in Claude, but SuperARIS cannot verify the handoff.
 
-如果原 Claude 主控已退出，在向导中选择原项目，再选「接回已恢复的 Claude 主控会话」。
-在提示的原 Herdr 窗格和项目目录中运行向导显示的 `claude --resume` 命令。看到原对话后，
-回到向导确认，或在另一个 PowerShell 运行上面的 `rebind-main` 命令。
+如果原 Claude 主控已退出，查看项目 `.aris/workbench/launch.json` 中的
+`roles.main.pane_id` 和 `roles.main.native_session_id`。在原 Herdr 窗格的项目目录
+执行 `claude --resume <native_session_id>`。看到原对话后，在另一个 PowerShell
+运行上面的 `rebind-main` 命令。
 队友、任务和投递记录都会保留。如果启动记录缺少原 Claude 会话 ID，仍可在 Claude 中
 手动恢复对话，但 SuperARIS 无法核实并接回主控。
 
